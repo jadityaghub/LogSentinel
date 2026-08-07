@@ -1,0 +1,20 @@
+version: "3.11"
+
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "8000:8000"
+    volumes:
+      # Mount app directory for hot-reload during development
+      - ./app:/app/app
+    environment:
+      - PYTHONUNBUFFERED=1
+    command: >
+      uvicorn app.main:app
+        --host 0.0.0.0
+        --port 8000
+        --reload
+    restart: unless-stopped
