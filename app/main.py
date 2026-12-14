@@ -1,10 +1,14 @@
 from fastapi import FastAPI
 
+from app.routers.logs import router as logs_router
+
 app = FastAPI(
     title="LogSentinel",
     description="Log ingestion and anomaly-detection pipeline",
-    version="0.1.0",
+    version="0.2.0",
 )
+
+app.include_router(logs_router)
 
 
 @app.get("/health", tags=["infra"])
